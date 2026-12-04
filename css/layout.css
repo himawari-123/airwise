@@ -1,0 +1,404 @@
+/* ==========================================================================
+   风信 AirWise · layout.css
+   页面骨架：顶栏 / 桌面侧边导航 / 移动底栏 TabBar / 响应式断点 / 页面切换过渡
+   ========================================================================== */
+
+.aw-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ------------------------------ 顶部品牌条 ------------------------------ */
+.aw-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--aw-topbar-h);
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--aw-line);
+}
+
+.aw-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: inherit;
+}
+
+.aw-brand-mark {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(14, 124, 134, 0.24);
+}
+
+.aw-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.aw-brand-text strong {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--aw-ink);
+  white-space: nowrap;
+}
+
+.aw-brand-text strong em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--aw-primary);
+  letter-spacing: 0.02em;
+}
+
+.aw-brand-text small {
+  margin-top: 2px;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--aw-ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aw-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+/* ------------------------------ 主体两栏 ------------------------------ */
+.aw-body {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  max-width: var(--aw-max-w);
+  margin: 0 auto;
+  padding: 0 8px;
+}
+
+.aw-main {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 6px calc(var(--aw-tabbar-h) + 26px);
+}
+
+/* ------------------------------ 侧边导航（桌面） ------------------------------ */
+.aw-sidenav {
+  display: none;
+  flex: none;
+  width: 186px;
+  padding: 18px 10px;
+  position: sticky;
+  top: var(--aw-topbar-h);
+  align-self: flex-start;
+  height: calc(100vh - var(--aw-topbar-h));
+  height: calc(100dvh - var(--aw-topbar-h));
+  flex-direction: column;
+  gap: 4px;
+}
+
+.aw-navbtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  color: var(--aw-ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.aw-navbtn:hover {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--aw-ink);
+  transform: translateX(1px);
+}
+
+.aw-navbtn.is-active {
+  background: #fff;
+  color: var(--aw-primary);
+  font-weight: 650;
+  box-shadow: var(--aw-shadow);
+}
+
+.aw-navbtn.is-active .aw-ic {
+  stroke-width: 2;
+}
+
+.aw-sidenav-foot {
+  margin-top: auto;
+  padding: 12px;
+  border-top: 1px solid var(--aw-line);
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: var(--aw-ink-3);
+}
+
+.aw-sidenav-seed {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* ------------------------------ 移动底部 TabBar ------------------------------ */
+.aw-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: flex;
+  align-items: stretch;
+  height: calc(var(--aw-tabbar-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: saturate(1.5) blur(16px);
+  backdrop-filter: saturate(1.5) blur(16px);
+  border-top: 1px solid var(--aw-line);
+  box-shadow: 0 -2px 16px rgba(16, 64, 80, 0.06);
+}
+
+.aw-tab {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--aw-ink-3);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
+}
+
+.aw-tab .aw-ic {
+  width: 21px;
+  height: 21px;
+  transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.aw-tab::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--aw-primary);
+  transform: translateX(-50%);
+  transition: width 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+.aw-tab.is-active {
+  color: var(--aw-primary);
+  font-weight: 650;
+}
+
+.aw-tab.is-active .aw-ic {
+  transform: translateY(-2px);
+}
+
+.aw-tab.is-active::before {
+  width: 26px;
+}
+
+/* ------------------------------ 页面切换过渡 ------------------------------ */
+.aw-page {
+  display: none;
+}
+
+.aw-page.is-active {
+  display: block;
+  animation: awFadeUp 0.3s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+.aw-page-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ------------------------------ 页头 ------------------------------ */
+.aw-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 2px 0;
+}
+
+.aw-page-head h1 {
+  font-size: 19px;
+  font-weight: 680;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.aw-page-head p {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--aw-ink-3);
+  letter-spacing: 0.01em;
+}
+
+.aw-page-head-meta {
+  flex: none;
+  font-size: 11px;
+  color: var(--aw-ink-3);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------ 通用栅格 ------------------------------ */
+.aw-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+
+.aw-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ------------------------------ 响应式断点 ------------------------------ */
+/* 小屏优先保证品牌与标题可读，隐藏顶栏状态胶囊 */
+@media (max-width: 600px) {
+  .aw-topbar-right {
+    display: none;
+  }
+}
+
+/* ≥ 640px：双列 */
+@media (min-width: 640px) {
+  .aw-main {
+    padding: 16px 10px calc(var(--aw-tabbar-h) + 26px);
+  }
+  .aw-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .aw-page-head h1 {
+    font-size: 21px;
+  }
+}
+
+/* ≥ 900px：桌面布局，隐藏 TabBar，显示侧栏 */
+@media (min-width: 900px) {
+  .aw-topbar {
+    height: 64px;
+    padding: 0 26px;
+  }
+  :root {
+    --aw-topbar-h: 64px;
+  }
+  .aw-brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+  .aw-brand-text strong {
+    font-size: 17px;
+  }
+  .aw-sidenav {
+    display: flex;
+  }
+  .aw-tabbar {
+    display: none;
+  }
+  .aw-main {
+    padding: 22px 10px 48px 6px;
+  }
+  .aw-page-inner {
+    gap: 16px;
+  }
+  .aw-page-head h1 {
+    font-size: 23px;
+  }
+  .aw-brand-text small {
+    font-size: 11px;
+  }
+}
+
+/* ≥ 1100px：三列工具栅格 */
+@media (min-width: 1100px) {
+  .aw-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ------------------------------ 启动骨架屏 ------------------------------ */
+.aw-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #F7FBFF, #EAF2F8);
+  transition: opacity 0.32s ease, visibility 0.32s ease;
+}
+
+.aw-boot.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.aw-boot-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: awFade 0.4s ease both;
+}
+
+.aw-boot-mark svg {
+  width: 46px;
+  height: 46px;
+  animation: awBreathe 2.2s ease-in-out infinite;
+}
+
+.aw-boot-title {
+  font-size: 17px;
+  font-weight: 680;
+  letter-spacing: 0.02em;
+  color: var(--aw-ink);
+}
+
+.aw-boot-text {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--aw-ink-3);
+  letter-spacing: 0.02em;
+}
+
+.aw-noscript {
+  margin: 40px auto;
+  max-width: 420px;
+  padding: 16px;
+  border-radius: var(--aw-radius);
+  background: #fff;
+  border: 1px solid var(--aw-line);
+  text-align: center;
+  color: var(--aw-ink-2);
+}

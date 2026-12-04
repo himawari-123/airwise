@@ -1,0 +1,1286 @@
+/* ==========================================================================
+   风信 AirWise · components.css
+   卡片 / 图表容器 / 地图 / 徽章 / 表格 / 骨架屏 / 建议卡
+   ========================================================================== */
+
+/* ------------------------------ 卡片 ------------------------------ */
+.aw-card {
+  position: relative;
+  background: var(--aw-card);
+  border: 1px solid var(--aw-line);
+  border-radius: var(--aw-radius);
+  box-shadow: var(--aw-shadow);
+  padding: 15px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.aw-card--flat {
+  box-shadow: none;
+}
+
+.aw-card--tint {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBFEFF 100%);
+}
+
+.aw-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  row-gap: 4px;
+  flex-wrap: wrap; /* 窄屏时让右侧说明整体换行，而不是挤压标题 */
+  margin-bottom: 12px;
+}
+
+.aw-card-title {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--aw-ink);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap; /* 标题永不折行，避免末字单独掉行 */
+  flex: 0 1 auto;
+}
+
+.aw-card-title::before {
+  content: "";
+  width: 3px;
+  height: 13px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--aw-primary), rgba(14, 124, 134, 0.25));
+  flex: none;
+}
+
+.aw-card-title--plain::before {
+  display: none;
+}
+
+.aw-card-sub {
+  font-size: 11px;
+  color: var(--aw-ink-3);
+  letter-spacing: 0.02em;
+  text-align: right;
+  flex: none;
+}
+
+/* ------------------------------ 通用小件 ------------------------------ */
+.aw-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 99px;
+  background: var(--aw-primary-soft);
+  border: 1px solid var(--aw-primary-line);
+  color: var(--aw-primary-dark);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.aw-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--aw-primary);
+  box-shadow: 0 0 0 3px rgba(14, 124, 134, 0.14);
+  flex: none;
+}
+
+.aw-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: var(--aw-radius-xs);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--aw-primary-soft);
+  color: var(--aw-primary-dark);
+  white-space: nowrap;
+}
+
+.aw-tag--ghost {
+  background: rgba(15, 32, 39, 0.04);
+  color: var(--aw-ink-2);
+}
+
+.aw-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  font-size: 12px;
+  color: var(--aw-ink-3);
+  letter-spacing: 0.02em;
+}
+
+/* ------------------------------ AQI 徽章 ------------------------------ */
+.aw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 99px;
+  background: var(--lv-color, var(--aw-primary));
+  color: var(--lv-ink, #fff);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.aw-badge--sm {
+  height: 20px;
+  padding: 0 8px;
+  font-size: 10.5px;
+}
+
+.aw-badge-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+/* ------------------------------ 今日主卡 ------------------------------ */
+.aw-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.aw-hero::after {
+  content: "";
+  position: absolute;
+  right: -54px;
+  top: -64px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(14, 124, 134, 0.1), transparent 68%);
+  pointer-events: none;
+}
+
+.aw-hero-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.aw-hero-station {
+  min-width: 0;
+}
+
+.aw-hero-station h2 {
+  font-size: 15px;
+  font-weight: 660;
+  letter-spacing: -0.005em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aw-hero-station p {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--aw-ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.aw-hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.aw-hero-left {
+  min-width: 0;
+}
+
+.aw-aqi-num {
+  font-size: 54px;
+  font-weight: 640;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--lv-disp, var(--lv-color, var(--aw-ink)));
+  font-variant-numeric: tabular-nums;
+}
+
+.aw-aqi-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.aw-aqi-sub {
+  margin-top: 7px;
+  font-size: 11.5px;
+  color: var(--aw-ink-2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.aw-hero-tip {
+  display: block;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(14, 124, 134, 0.16);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.aw-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.aw-delta--up { color: var(--lv-zhongdu); }
+.aw-delta--down { color: var(--lv-you); }
+.aw-delta--flat { color: var(--aw-ink-3); }
+
+.aw-gauge {
+  position: relative;
+  width: 180px;
+  min-width: 180px;
+  height: 112px;
+  min-height: 112px;
+  justify-self: end;
+}
+
+/* 窄屏（<900px）仪表盘缩小到 132×96，避免挤压左侧 AQI 数字 */
+@media (max-width: 899px) {
+  .aw-gauge {
+    width: 132px;
+    min-width: 132px;
+    height: 96px;
+    min-height: 96px;
+  }
+}
+
+/* ------------------------------ 六项污染物小格 ------------------------------ */
+.aw-poll-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.aw-poll {
+  padding: 9px 10px 8px;
+  border-radius: var(--aw-radius-sm);
+  background: linear-gradient(180deg, #FBFEFF, #F5FAFD);
+  border: 1px solid rgba(14, 124, 134, 0.08);
+  min-width: 0;
+}
+
+.aw-poll-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  color: var(--aw-ink-2);
+}
+
+.aw-poll-name b {
+  font-weight: 650;
+  color: var(--aw-ink);
+}
+
+.aw-poll-name span {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--aw-primary);
+  letter-spacing: 0.04em;
+  background: var(--aw-primary-soft);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.aw-poll-val {
+  margin-top: 5px;
+  font-size: 19px;
+  font-weight: 640;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--aw-ink);
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.aw-poll-val em {
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--aw-ink-3);
+  letter-spacing: 0;
+}
+
+.aw-bar {
+  position: relative;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 99px;
+  background: rgba(15, 32, 39, 0.07);
+  overflow: hidden;
+}
+
+.aw-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 99px;
+  background: var(--lv-color, var(--aw-primary));
+  transition: width 0.36s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.aw-poll-iaqi {
+  margin-top: 5px;
+  font-size: 9.5px;
+  color: var(--aw-ink-3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* ------------------------------ 站点横向 chips ------------------------------ */
+.aw-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.aw-chip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px 7px 9px;
+  border-radius: 99px;
+  background: #fff;
+  border: 1px solid var(--aw-line);
+  box-shadow: 0 1px 4px rgba(16, 64, 80, 0.04);
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--aw-ink-2);
+  scroll-snap-align: start;
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.aw-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 64, 80, 0.08);
+}
+
+.aw-chip.is-active {
+  border-color: var(--aw-primary);
+  color: var(--aw-primary-dark);
+  background: linear-gradient(180deg, #FFFFFF, #F2FBFB);
+  font-weight: 650;
+}
+
+.aw-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lv-color, var(--aw-primary));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lv-color, #0E7C86) 18%, transparent);
+  flex: none;
+}
+
+.aw-chip-aqi {
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--aw-ink-3);
+}
+
+.aw-chip.is-active .aw-chip-aqi {
+  color: var(--aw-primary);
+}
+
+/* ------------------------------ 图表容器 ------------------------------ */
+.aw-chart {
+  position: relative;
+  width: 100%;
+  height: 210px;
+}
+
+.aw-chart--tall {
+  height: 250px;
+}
+
+.aw-chart--short {
+  height: 160px;
+}
+
+.aw-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.aw-chart-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  min-width: 96px;
+  max-width: 200px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(15, 32, 39, 0.92);
+  color: #fff;
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -100%);
+  transition: opacity 0.12s ease;
+  box-shadow: 0 6px 18px rgba(15, 32, 39, 0.22);
+  white-space: nowrap;
+}
+
+.aw-chart-tip.is-on {
+  opacity: 1;
+}
+
+.aw-chart-tip b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.05em;
+}
+
+.aw-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.aw-tip-sw {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.aw-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 10.5px;
+  color: var(--aw-ink-2);
+  letter-spacing: 0.02em;
+}
+
+.aw-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.aw-legend-sw {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.aw-legend-sw--dash {
+  background-image: linear-gradient(90deg, currentColor 55%, transparent 55%);
+  background-size: 6px 3px;
+  background-repeat: repeat-x;
+  background-color: transparent !important;
+}
+
+.aw-legend-sw--band {
+  width: 14px;
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(14, 124, 134, 0.16);
+}
+
+/* ------------------------------ 模型指标 ------------------------------ */
+.aw-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.aw-metric {
+  padding: 11px 12px;
+  border-radius: var(--aw-radius-sm);
+  background: linear-gradient(180deg, #FBFEFF, #F4FAFD);
+  border: 1px solid rgba(14, 124, 134, 0.08);
+}
+
+.aw-metric-label {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aw-ink-3);
+}
+
+.aw-metric-num {
+  margin-top: 4px;
+  font-size: 25px;
+  font-weight: 640;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--aw-primary-dark);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.aw-metric-num em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--aw-ink-3);
+  letter-spacing: 0;
+}
+
+.aw-kv {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 12px;
+  font-size: 11.5px;
+}
+
+.aw-kv > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(14, 124, 134, 0.14);
+}
+
+.aw-kv dt {
+  color: var(--aw-ink-3);
+  font-size: 11px;
+}
+
+.aw-kv dd {
+  margin: 0;
+  font-weight: 620;
+  color: var(--aw-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------ 特征贡献列表 ------------------------------ */
+.aw-contrib {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aw-contrib-item {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  color: var(--aw-ink-2);
+  text-align: left;
+  transition: background-color 0.16s ease;
+}
+
+.aw-contrib-item:hover {
+  background: rgba(14, 124, 134, 0.05);
+}
+
+.aw-contrib-item.is-on {
+  background: rgba(14, 124, 134, 0.09);
+  color: var(--aw-ink);
+}
+
+.aw-contrib-track {
+  position: relative;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(15, 32, 39, 0.06);
+  overflow: hidden;
+}
+
+.aw-contrib-track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 99px;
+  background: var(--aw-primary);
+  transition: width 0.3s ease;
+}
+
+.aw-contrib-track i.is-neg {
+  background: var(--aw-accent);
+  opacity: 0.55;
+}
+
+.aw-contrib-val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 620;
+  color: var(--aw-ink);
+}
+
+/* ------------------------------ 出行建议 ------------------------------ */
+.aw-advice {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aw-advice-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  padding: 11px 12px;
+  border-radius: var(--aw-radius-sm);
+  background: linear-gradient(180deg, #FCFEFF, #F6FBFD);
+  border: 1px solid rgba(14, 124, 134, 0.1);
+  border-left: 3px solid var(--aw-primary);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.aw-advice-item:hover {
+  transform: translateX(2px);
+  box-shadow: 0 4px 14px rgba(16, 64, 80, 0.07);
+}
+
+.aw-advice-name {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--aw-ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.aw-advice-note {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--aw-ink-3);
+  letter-spacing: 0.01em;
+}
+
+.aw-advice-text {
+  grid-column: 1 / -1;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--aw-ink-2);
+}
+
+.aw-advice-dose {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 10px;
+  color: var(--aw-ink-3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.aw-advice-dose code {
+  font-family: var(--font-num);
+  background: rgba(14, 124, 134, 0.07);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--aw-primary-dark);
+  font-size: 10px;
+}
+
+.aw-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+
+.aw-dot-i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(15, 32, 39, 0.1);
+}
+
+.aw-dot-i.is-on {
+  background: var(--dv-color, var(--aw-primary));
+}
+
+.aw-note {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: var(--aw-radius-sm);
+  background: rgba(14, 124, 134, 0.045);
+  border: 1px dashed rgba(14, 124, 134, 0.2);
+  font-size: 10.5px;
+  line-height: 1.65;
+  color: var(--aw-ink-2);
+}
+
+.aw-formula {
+  display: block;
+  margin: 5px 0;
+  font-family: var(--font-num);
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  color: var(--aw-primary-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------ 地图 ------------------------------ */
+.aw-map-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: var(--aw-radius);
+  overflow: hidden;
+  background: linear-gradient(180deg, #FBFDFF, #F1F7FB);
+  border: 1px solid rgba(14, 124, 134, 0.1);
+}
+
+.aw-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+}
+
+.aw-map-tip {
+  position: absolute;
+  z-index: 8;
+  min-width: 148px;
+  max-width: 220px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(14, 124, 134, 0.18);
+  box-shadow: 0 8px 24px rgba(16, 64, 80, 0.16);
+  font-size: 11px;
+  color: var(--aw-ink-2);
+  line-height: 1.5;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 12px));
+  transition: opacity 0.14s ease;
+}
+
+.aw-map-tip.is-on {
+  opacity: 1;
+}
+
+.aw-map-tip.is-below {
+  transform: translate(-50%, 14px);
+}
+
+.aw-map-tip h4 {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--aw-ink);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aw-map-tip dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 8px;
+  margin: 0;
+}
+
+.aw-map-tip dt {
+  color: var(--aw-ink-3);
+  font-size: 10px;
+}
+
+.aw-map-tip dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  color: var(--aw-ink);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+}
+
+.aw-map-tip p {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(14, 124, 134, 0.16);
+  font-size: 10px;
+  color: var(--aw-ink-3);
+}
+
+.aw-map-legend {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  /* 图例纯展示、不可交互：置为 none 让点击穿透到下方气泡，
+   * 否则窄屏下会拦住「东门主干道」气泡右下角约 24×24px 的点击区域。 */
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 7px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(14, 124, 134, 0.14);
+  font-size: 9.5px;
+  color: var(--aw-ink-2);
+  letter-spacing: 0.02em;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.aw-map-legend .aw-lv-sw {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  align-self: center;
+}
+
+.aw-bubble {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.aw-bubble .aw-bubble-halo {
+  animation: awHalo 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.aw-bubble:hover .aw-bubble-core,
+.aw-bubble:focus-visible .aw-bubble-core {
+  stroke: var(--aw-primary);
+  stroke-width: 3;
+}
+
+.aw-bubble.is-active .aw-bubble-core {
+  stroke: var(--aw-primary);
+  stroke-width: 3;
+}
+
+.aw-bubble-labels text {
+  font-family: var(--font-sans);
+  user-select: none;
+}
+
+/* ------------------------------ Top3 呼吸点 ------------------------------ */
+.aw-top3 {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.aw-top3-item {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: var(--aw-radius-sm);
+  background: linear-gradient(180deg, #FCFEFF, #F6FBFD);
+  border: 1px solid rgba(14, 124, 134, 0.09);
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+  width: 100%;
+}
+
+.aw-top3-item:hover {
+  transform: translateY(-1px);
+  border-color: rgba(14, 124, 134, 0.28);
+}
+
+.aw-rank {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--aw-primary-soft);
+  color: var(--aw-primary-dark);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.aw-rank--1 {
+  background: rgba(0, 166, 90, 0.14);
+  color: #06603A;
+}
+
+/* 站名 + 描述的容器：网格子项必须 min-width:0，否则内容会把列撑开 */
+.aw-top3-main {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0; /* flex/grid 子项默认 min-width:auto，不置 0 则无法收缩 */
+  overflow: hidden;
+}
+
+.aw-top3-name {
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--aw-ink);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* 注意：text-overflow:ellipsis 只对块级/表单元格生效，inline 元素上无效，
+ * 因此这里必须是 display:block（配合父级 min-width:0 才能真正省略并阻止横向溢出）。 */
+.aw-top3-trait {
+  display: block;
+  font-size: 10px;
+  color: var(--aw-ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.aw-top3-aqi {
+  font-size: 15px;
+  font-weight: 660;
+  font-variant-numeric: tabular-nums;
+  color: var(--lv-disp, var(--lv-color, var(--aw-ink)));
+  line-height: 1;
+  text-align: right;
+}
+
+.aw-top3-aqi small {
+  display: block;
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--aw-ink-3);
+  margin-top: 2px;
+}
+
+/* ------------------------------ 分段控制器 ------------------------------ */
+.aw-seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(15, 32, 39, 0.05);
+  gap: 2px;
+}
+
+.aw-seg-btn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--aw-ink-2);
+  letter-spacing: 0.02em;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  white-space: nowrap;
+}
+
+.aw-seg-btn:hover {
+  color: var(--aw-ink);
+}
+
+.aw-seg-btn.is-active {
+  background: #fff;
+  color: var(--aw-primary-dark);
+  box-shadow: 0 1px 3px rgba(16, 64, 80, 0.12);
+}
+
+/* ------------------------------ 表格 ------------------------------ */
+.aw-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--aw-radius-sm);
+  border: 1px solid rgba(14, 124, 134, 0.09);
+  -webkit-overflow-scrolling: touch;
+}
+
+.aw-table {
+  width: 100%;
+  min-width: 560px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.aw-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 10px;
+  background: #F4FAFD;
+  color: var(--aw-ink-3);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--aw-line);
+}
+
+.aw-table thead th:first-child {
+  text-align: left;
+}
+
+.aw-table tbody td {
+  padding: 7px 10px;
+  text-align: right;
+  color: var(--aw-ink);
+  border-bottom: 1px solid rgba(14, 124, 134, 0.06);
+  white-space: nowrap;
+}
+
+.aw-table tbody td:first-child {
+  text-align: left;
+  color: var(--aw-ink-2);
+  font-family: var(--font-num);
+}
+
+.aw-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.aw-table tbody tr:hover td {
+  background: rgba(14, 124, 134, 0.035);
+}
+
+.aw-aqi-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-weight: 640;
+}
+
+.aw-aqi-cell i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lv-color, var(--aw-primary));
+  flex: none;
+}
+
+.aw-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--aw-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.aw-pager-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.aw-pagebtn {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--aw-line);
+  background: #fff;
+  color: var(--aw-ink-2);
+  font-size: 11px;
+  font-weight: 600;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.aw-pagebtn:hover:not(:disabled) {
+  border-color: var(--aw-primary);
+  color: var(--aw-primary);
+}
+
+.aw-pagebtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.aw-pagebtn.is-on {
+  background: var(--aw-primary);
+  border-color: var(--aw-primary);
+  color: #fff;
+}
+
+/* ------------------------------ 骨架屏 ------------------------------ */
+.aw-sk {
+  border-radius: 6px;
+  background-color: rgba(14, 124, 134, 0.07);
+  background-image: linear-gradient(
+    90deg,
+    rgba(14, 124, 134, 0) 0%,
+    rgba(14, 124, 134, 0.1) 50%,
+    rgba(14, 124, 134, 0) 100%
+  );
+  background-size: 220px 100%;
+  background-repeat: no-repeat;
+  animation: awShimmer 1.4s linear infinite;
+}
+
+.aw-skeleton-card {
+  height: 96px;
+  border-radius: var(--aw-radius);
+}
+
+/* ------------------------------ 声明 / 脚注 ------------------------------ */
+.aw-legal {
+  font-size: 10.5px;
+  line-height: 1.75;
+  color: var(--aw-ink-2);
+}
+
+.aw-legal h4 {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--aw-ink);
+  margin-bottom: 5px;
+  letter-spacing: 0.02em;
+}
+
+.aw-legal p + p {
+  margin-top: 6px;
+}
+
+.aw-legal ul {
+  margin: 6px 0 0;
+  padding-left: 0;
+}
+
+.aw-legal li {
+  position: relative;
+  padding-left: 12px;
+  margin-bottom: 3px;
+}
+
+.aw-legal li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--aw-primary);
+  opacity: 0.6;
+}
+
+.aw-foot {
+  padding: 10px 2px 4px;
+  font-size: 10px;
+  color: var(--aw-ink-3);
+  text-align: center;
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+}
+
+/* ------------------------------ 移动端微调 ------------------------------ */
+@media (max-width: 899px) {
+  /* 卡片头窄屏：说明文字换行后左对齐，避免独占一行时右侧留空 */
+  .aw-card-sub {
+    font-size: 11px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 420px) {
+  .aw-aqi-num {
+    font-size: 46px;
+  }
+  .aw-hero-main {
+    grid-template-columns: minmax(0, 1fr) 132px;
+  }
+  .aw-poll-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .aw-poll-val {
+    font-size: 17px;
+  }
+  .aw-advice-item {
+    padding: 10px;
+  }
+}
+
+@media (min-width: 640px) {
+  .aw-poll-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .aw-metric-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .aw-chart {
+    height: 240px;
+  }
+  .aw-chart--tall {
+    height: 280px;
+  }
+}
+
+@media (min-width: 900px) {
+  .aw-card {
+    padding: 18px;
+  }
+  .aw-aqi-num {
+    font-size: 56px;
+  }
+  .aw-advice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .aw-chart {
+    height: 260px;
+  }
+  .aw-chart--tall {
+    height: 300px;
+  }
+}

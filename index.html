@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>风信 AirWise · 校园空气质量预测与出行建议</title>
+  <meta name="description" content="风信 AirWise：基于可解释时序回归模型的校园空气质量 24 小时预测与暴露剂量出行建议（环境工程课程作业演示）。" />
+  <meta name="theme-color" content="#0E7C86" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <!-- ============ 内联 SVG 图标精灵（零外链，避免任何网络请求） ============ -->
+  <svg class="aw-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="ic-today" viewBox="0 0 24 24">
+        <path d="M3 13.5h3.4l2.3-6.2 3.6 12.1 2.4-5.9H21" />
+      </symbol>
+      <symbol id="ic-map" viewBox="0 0 24 24">
+        <path d="M12 21c4.3-4.5 6.4-7.7 6.4-10.4A6.4 6.4 0 0 0 5.6 10.6C5.6 13.3 7.7 16.5 12 21Z" />
+        <circle cx="12" cy="10.4" r="2.4" />
+      </symbol>
+      <symbol id="ic-model" viewBox="0 0 24 24">
+        <path d="M4.5 19V5" />
+        <path d="M4.5 19h15" />
+        <path d="M7.6 15.6l3.1-4.6 3 2.7 3.9-6.2" />
+        <circle cx="7.6" cy="15.6" r="1.15" />
+        <circle cx="13.7" cy="13.7" r="1.15" />
+        <circle cx="17.6" cy="7.5" r="1.15" />
+      </symbol>
+      <symbol id="ic-data" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="6" rx="6.8" ry="2.7" />
+        <path d="M5.2 6v6c0 1.5 3 2.7 6.8 2.7s6.8-1.2 6.8-2.7V6" />
+        <path d="M5.2 12v6c0 1.5 3 2.7 6.8 2.7s6.8-1.2 6.8-2.7v-6" />
+      </symbol>
+      <symbol id="ic-refresh" viewBox="0 0 24 24">
+        <path d="M19.6 11.2a7.6 7.6 0 1 0-2.2 5.4" />
+        <path d="M19.6 5.4v6h-6" />
+      </symbol>
+      <symbol id="ic-wind" viewBox="0 0 24 24">
+        <path d="M3 9h9.4a2.6 2.6 0 1 0-2.5-3.2" />
+        <path d="M3 13h12.6a2.3 2.3 0 1 1-2.2 2.9" />
+        <path d="M3 17h6.4a1.9 1.9 0 1 1-1.8 2.4" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="aw-app">
+    <!-- ============ 顶部品牌条 ============ -->
+    <header class="aw-topbar">
+      <a class="aw-brand" href="#today" data-page-link="today" aria-label="风信 AirWise 首页">
+        <svg class="aw-brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="awBrandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0E7C86" />
+              <stop offset="1" stop-color="#2F80ED" />
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="11" fill="url(#awBrandGrad)" />
+          <path d="M9 15.2h11.2a3.5 3.5 0 1 0-3.4-4.3" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" />
+          <path d="M9 20.6h15.9a3.15 3.15 0 1 1-3.1 3.9" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" opacity=".92" />
+          <path d="M9 26h8.4a2.65 2.65 0 1 1-2.6 3.2" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" opacity=".68" />
+        </svg>
+        <span class="aw-brand-text">
+          <strong>风信 <em>AirWise</em></strong>
+          <small>校园空气质量预测与出行建议</small>
+        </span>
+      </a>
+      <div class="aw-topbar-right">
+        <span class="aw-pill" id="awTopPill"><i class="aw-dot"></i>模型在线 · 本地推理</span>
+      </div>
+    </header>
+
+    <div class="aw-body">
+      <!-- ============ 桌面侧边导航 ============ -->
+      <nav class="aw-sidenav" aria-label="主导航">
+        <button class="aw-navbtn is-active" type="button" data-page="today" aria-current="page">
+          <svg class="aw-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-today" /></svg>
+          <span>今日</span>
+        </button>
+        <button class="aw-navbtn" type="button" data-page="map">
+          <svg class="aw-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-map" /></svg>
+          <span>地图</span>
+        </button>
+        <button class="aw-navbtn" type="button" data-page="model">
+          <svg class="aw-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-model" /></svg>
+          <span>模型</span>
+        </button>
+        <button class="aw-navbtn" type="button" data-page="data">
+          <svg class="aw-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-data" /></svg>
+          <span>数据</span>
+        </button>
+        <div class="aw-sidenav-foot">
+          <p>合成数据 · 仅用于算法验证</p>
+          <p class="aw-sidenav-seed">seed 20261203</p>
+        </div>
+      </nav>
+
+      <!-- ============ 主内容区：4 个页面 ============ -->
+      <main class="aw-main" id="awMain">
+        <section class="aw-page is-active" data-page="today" aria-label="今日空气质量">
+          <div class="aw-page-inner" id="page-today"></div>
+        </section>
+        <section class="aw-page" data-page="map" aria-label="校园地图" hidden>
+          <div class="aw-page-inner" id="page-map"></div>
+        </section>
+        <section class="aw-page" data-page="model" aria-label="模型透视" hidden>
+          <div class="aw-page-inner" id="page-model"></div>
+        </section>
+        <section class="aw-page" data-page="data" aria-label="历史数据" hidden>
+          <div class="aw-page-inner" id="page-data"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ============ 移动端底部 TabBar ============ -->
+    <nav class="aw-tabbar" aria-label="页面切换">
+      <button class="aw-tab is-active" type="button" data-page="today" aria-current="page">
+        <svg class="aw-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-today" /></svg>
+        <span>今日</span>
+      </button>
+      <button class="aw-tab" type="button" data-page="map">
+        <svg class="aw-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-map" /></svg>
+        <span>地图</span>
+      </button>
+      <button class="aw-tab" type="button" data-page="model">
+        <svg class="aw-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-model" /></svg>
+        <span>模型</span>
+      </button>
+      <button class="aw-tab" type="button" data-page="data">
+        <svg class="aw-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-data" /></svg>
+        <span>数据</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ============ 首屏加载 / 训练骨架屏 ============ -->
+  <div class="aw-boot" id="awBoot" role="status" aria-live="polite">
+    <div class="aw-boot-inner">
+      <div class="aw-boot-mark">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#0E7C86" opacity=".12" />
+          <path d="M9 15.2h11.2a3.5 3.5 0 1 0-3.4-4.3M9 20.6h15.9a3.15 3.15 0 1 1-3.1 3.9M9 26h8.4a2.65 2.65 0 1 1-2.6 3.2"
+            fill="none" stroke="#0E7C86" stroke-width="2.1" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="aw-boot-title">风信 AirWise</div>
+      <div class="aw-sk" style="width:190px;height:12px"></div>
+      <div class="aw-sk" style="width:130px;height:12px"></div>
+      <p class="aw-boot-text">正在本地训练时序回归模型（岭回归闭式解）…</p>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="aw-noscript">风信 AirWise 需要启用 JavaScript 才能运行本地模型推理。</div>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
