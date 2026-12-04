@@ -2,6 +2,8 @@
 
 > **AI 不只是告诉你"现在空气怎么样"，而是预测未来 24 小时，并把 μg/m³ 换算成"你今天该不该去操场跑五公里"。**
 
+**🔗 在线访问：<https://himawari-123.github.io/airwise/>　|　📦 源码仓库：<https://github.com/himawari-123/airwise>**
+
 一个面向高校校园的空气质量预测与出行决策 Web 应用。课程作业作品，环境工程专业。
 
 [![零依赖](https://img.shields.io/badge/dependencies-0-brightgreen)](#技术栈)
