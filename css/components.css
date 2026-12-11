@@ -91,6 +91,89 @@
   flex: none;
 }
 
+/* ---- 源码仓库入口（顶栏按钮 / 侧栏链接 / 页脚文字链接） ---- */
+.aw-repo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px 0 10px;
+  border-radius: 99px;
+  border: 1px solid var(--aw-line-strong);
+  background: var(--aw-card);
+  color: var(--aw-ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.aw-repo-btn .aw-ic {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.8;
+}
+
+.aw-repo-btn:hover {
+  color: var(--aw-primary);
+  border-color: rgba(14, 124, 134, 0.34);
+  background: var(--aw-primary-soft);
+  transform: translateY(-1px);
+}
+
+.aw-repo-btn:active {
+  transform: translateY(0);
+}
+
+.aw-sidenav-repo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  background: var(--aw-primary-soft);
+  border: 1px solid var(--aw-primary-line);
+  color: var(--aw-primary-dark);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.aw-sidenav-repo .aw-ic {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.8;
+}
+
+.aw-sidenav-repo:hover {
+  background: rgba(14, 124, 134, 0.14);
+  border-color: rgba(14, 124, 134, 0.24);
+}
+
+.aw-repo-btn:focus-visible,
+.aw-sidenav-repo:focus-visible,
+.aw-foot-link:focus-visible {
+  outline: 2px solid rgba(14, 124, 134, 0.5);
+  outline-offset: 2px;
+}
+
+.aw-foot-link {
+  color: var(--aw-primary-dark);
+  font-weight: 650;
+  border-bottom: 1px solid var(--aw-primary-line);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.aw-foot-link:hover {
+  color: var(--aw-primary);
+  border-bottom-color: var(--aw-primary);
+}
+
 .aw-tag {
   display: inline-flex;
   align-items: center;

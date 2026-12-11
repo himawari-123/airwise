@@ -45,6 +45,11 @@
         <path d="M3 13h12.6a2.3 2.3 0 1 1-2.2 2.9" />
         <path d="M3 17h6.4a1.9 1.9 0 1 1-1.8 2.4" />
       </symbol>
+      <symbol id="ic-link" viewBox="0 0 24 24">
+        <path d="M13.4 5.4h5.2v5.2" />
+        <path d="M18.6 5.4 10.9 13.1" />
+        <path d="M18.6 13.6v4.1a1.9 1.9 0 0 1-1.9 1.9H6.9A1.9 1.9 0 0 1 5 17.7V7.9A1.9 1.9 0 0 1 6.9 6h4.1" />
+      </symbol>
     </defs>
   </svg>
 
@@ -71,6 +76,12 @@
       </a>
       <div class="aw-topbar-right">
         <span class="aw-pill" id="awTopPill"><i class="aw-dot"></i>模型在线 · 本地推理</span>
+        <a class="aw-repo-btn" href="https://github.com/himawari-123/airwise#readme"
+           target="_blank" rel="noopener noreferrer"
+           title="在 GitHub 打开源码仓库，阅读制作说明">
+          <svg class="aw-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-link" /></svg>
+          <span>源码与说明</span>
+        </a>
       </div>
     </header>
 
@@ -94,6 +105,11 @@
           <span>数据</span>
         </button>
         <div class="aw-sidenav-foot">
+          <a class="aw-sidenav-repo" href="https://github.com/himawari-123/airwise#readme"
+             target="_blank" rel="noopener noreferrer">
+            <svg class="aw-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-link" /></svg>
+            <span>源码仓库与制作说明</span>
+          </a>
           <p>合成数据 · 仅用于算法验证</p>
           <p class="aw-sidenav-seed">seed 20261203</p>
         </div>

@@ -283,9 +283,17 @@
 }
 
 /* ------------------------------ 响应式断点 ------------------------------ */
-/* 小屏优先保证品牌与标题可读，隐藏顶栏状态胶囊 */
+/* 小屏优先保证品牌与标题可读：收起状态胶囊，仓库入口仅留图标 */
 @media (max-width: 600px) {
-  .aw-topbar-right {
+  .aw-topbar-right .aw-pill {
+    display: none;
+  }
+  .aw-repo-btn {
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+  }
+  .aw-repo-btn span {
     display: none;
   }
 }

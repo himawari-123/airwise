@@ -31,6 +31,18 @@
 
   let mounted = []; // 当前页面挂载的图表容器（重渲染前统一销毁）
 
+  /* 作品源码仓库：跳转后直接定位到 README（制作说明） */
+  const REPO_URL = 'https://github.com/himawari-123/airwise#readme';
+
+  /** 页脚：一句说明 + 源码仓库入口（新标签页打开） */
+  function foot(text) {
+    return (
+      '<p class="aw-foot">' + text +
+      ' · <a class="aw-foot-link" href="' + REPO_URL + '" target="_blank"' +
+      ' rel="noopener noreferrer">源码与制作说明 ↗</a></p>'
+    );
+  }
+
   /* ================================================================== */
   /* 0. 工具函数                                                        */
   /* ================================================================== */
@@ -388,7 +400,7 @@
       adviceMarkup(adv) +
       '</article>' +
 
-      '<p class="aw-foot">风信 AirWise · 数据为参数化合成，仅用于算法验证 · AQI 依据 HJ 633-2012</p>';
+      foot('风信 AirWise · 数据为参数化合成，仅用于算法验证 · AQI 依据 HJ 633-2012');
 
     // ---- 图表 ----
     countUp($('#aqiNum'), cur.aqi, 0);
@@ -507,7 +519,7 @@
       '</article>' +
       '</div>' +
 
-      '<p class="aw-foot">平面图为示意底图，坐标与建筑尺寸均为教学演示用虚构数据</p>';
+      foot('平面图为示意底图，坐标与建筑尺寸均为教学演示用虚构数据');
 
     const mapEl = $('#mapCanvas');
     if (mapEl) {
@@ -646,7 +658,7 @@
       '</div>' +
       '</article>' +
 
-      '<p class="aw-foot">模型在页面加载后于浏览器本地训练，切换站点时按需训练并缓存</p>';
+      foot('模型在页面加载后于浏览器本地训练，切换站点时按需训练并缓存');
 
     chart($('#chartImportance'), 'barChart', { items: bars, unit: '%' });
     chart($('#chartScatter'), 'scatter', {
@@ -811,7 +823,7 @@
       '</div>' +
       '</article>' +
 
-      '<p class="aw-foot">风信 AirWise · 零依赖纯静态实现 · 断网可用</p>';
+      foot('风信 AirWise · 零依赖纯静态实现 · 断网可用');
 
     // 污染物切换
     $$('#pollSeg .aw-seg-btn').forEach(function (btn) {
